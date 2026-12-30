@@ -90,8 +90,7 @@ class EnhancedOrchestrator:
     
     async def run_income_stream(self, stream_name: str, duration: int = 5):
         """Simulate a specific income stream"""
-        print(f"
-💰 Running: {stream_name}")
+        print(f"\n💰 Running: {stream_name}")
         
         tasks = []
         for i in range(duration):
@@ -135,26 +134,21 @@ class EnhancedOrchestrator:
         return report
 
 async def main():
-    print("
-" + "=" * 70)
+    print("\n" + "=" * 70)
     print("🚀 AI WEALTH GENERATION ECOSYSTEM - ENHANCED EDITION")
     print("=" * 70)
     
     # Check API status
     api_key = os.getenv('OPENAI_API_KEY')
     if api_key and api_key != 'your_openai_key_here':
-        print("
-✅ LIVE MODE: Real API integration active")
+        print("\n✅ LIVE MODE: Real API integration active")
     else:
-        print("
-🟡 SIMULATION MODE: Using demo data (add API keys for live mode)")
+        print("\n🟡 SIMULATION MODE: Using demo data (add API keys for live mode)")
     
     # Initialize system
     orch = EnhancedOrchestrator()
     
-    print("
-📱 Initializing Enhanced AI Agents:
-")
+    print("\n📱 Initializing Enhanced AI Agents:\n")
     
     agents_config = [
         ("MarketAnalyzer-AI", "market_analysis"),
@@ -167,8 +161,7 @@ async def main():
     for name, specialty in agents_config:
         orch.register_agent(RealAIAgent(name, specialty))
     
-    print("
-" + "=" * 70)
+    print("\n" + "=" * 70)
     print("💸 RUNNING 5 INCOME STREAMS")
     print("=" * 70)
     
@@ -185,25 +178,21 @@ async def main():
         await orch.run_income_stream(stream, duration=3)
     
     # Generate report
-    print("
-" + "=" * 70)
+    print("\n" + "=" * 70)
     print("📊 PERFORMANCE REPORT")
     print("=" * 70)
     
     report = orch.generate_report()
     
-    print(f"
-💵 Financial Summary:")
+    print(f"\n💵 Financial Summary:")
     print(f"   Total Revenue: ${report['summary']['total_revenue']:.2f}")
     print(f"   Revenue/Second: ${report['summary']['revenue_per_second']:.2f}")
-    print(f"
-📈 Projections:")
+    print(f"\n📈 Projections:")
     print(f"   Daily: ${report['summary']['projected_daily']:.2f}")
     print(f"   Monthly: ${report['summary']['projected_monthly']:.2f}")
     print(f"   Annual: ${report['summary']['projected_annual']:.2f}")
     
-    print(f"
-🤖 Agent Performance:")
+    print(f"\n🤖 Agent Performance:")
     for agent in report['agents']:
         print(f"   • {agent['name']}: {agent['tasks_completed']} tasks, ${agent['revenue_generated']:.2f}")
     
@@ -211,15 +200,12 @@ async def main():
     with open('enhanced_report.json', 'w') as f:
         json.dump(report, f, indent=2)
     
-    print(f"
-💾 Detailed report saved: enhanced_report.json")
+    print(f"\n💾 Detailed report saved: enhanced_report.json")
     print(f"📊 Session duration: {report['summary']['session_duration_seconds']:.1f} seconds")
     
-    print("
-" + "=" * 70)
+    print("\n" + "=" * 70)
     print("✅ SYSTEM OPERATIONAL - Revenue generation active!")
-    print("=" * 70 + "
-")
+    print("=" * 70 + "\n")
 
 if __name__ == "__main__":
     asyncio.run(main())
