@@ -60,25 +60,20 @@ async def main():
     ]:
         orch.register_agent(MobileAIAgent(name, spec))
     
-    print("
-💰 Running Revenue Generation Simulation...
-")
+    print("\n💰 Running Revenue Generation Simulation...\n")
     
     for i in range(1, 6):
         await orch.process_tasks(20)
         print(f"  Round {i}/5: Revenue = ${orch.total_revenue:.2f}")
     
-    print("
-" + "=" * 60)
+    print("\n" + "=" * 60)
     print("📊 FINAL REPORT")
     print("=" * 60)
     
     status = orch.get_status()
-    print(f"
-💵 Total Revenue: ${status['total_revenue']:.2f}")
+    print(f"\n💵 Total Revenue: ${status['total_revenue']:.2f}")
     print(f"✅ Tasks Completed: {status['tasks_completed']}")
-    print(f"
-🤖 Agent Performance:")
+    print(f"\n🤖 Agent Performance:")
     
     for agent in status['agents']:
         print(f"  • {agent['name']}: {agent['tasks']} tasks, ${agent['revenue']:.2f}")
@@ -86,10 +81,8 @@ async def main():
     with open('results.json', 'w') as f:
         json.dump(status, f, indent=2)
     
-    print("
-✅ Results saved to results.json")
-    print("🎯 System ready for deployment!
-")
+    print("\n✅ Results saved to results.json")
+    print("🎯 System ready for deployment!\n")
 
 if __name__ == "__main__":
     asyncio.run(main())
